@@ -1,0 +1,13 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Dépendances éventuelles (le projet n'en a pas besoin)
+node_modules/
+
+# Déploiement Vercel
+.vercel/
