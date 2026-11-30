@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ilan Varo Photographe</title>
+  <meta name="description" content="Ilan Varo, photographe de paysage et d'architecture basé à Marseille. Séries argentiques en moyen format.">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Ccircle cx='16' cy='17' r='7' fill='none' stroke='%23ecebe6' stroke-width='2.5'/%3E%3Crect x='11' y='6' width='10' height='4' rx='1' fill='%23ecebe6'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- three.js est chargé depuis un CDN, en version figée, via une « import map » :
+       les modules du projet peuvent ainsi écrire simplement `import * as THREE from 'three'`. -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js" } }
+  </script>
+
+  <!-- Prépare l'animation d'entrée du titre. Filet de sécurité : si le JavaScript
+       principal ne démarre pas, le contenu s'affiche quand même au bout de 6 s. -->
+  <script>
+    document.documentElement.classList.add('js-intro');
+    setTimeout(function () {
+      document.documentElement.classList.add('is-ready');
+      var rideau = document.getElementById('loader');
+      if (rideau) rideau.classList.add('done');
+    }, 6000);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Scène 3D (fixe, derrière tout le contenu) et voile de grain argentique -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+
+  <!-- Écran de chargement : compteur pendant la génération des tirages -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-in">
+      <div class="count" id="count">00</div>
+      <small id="loadmsg">Développement des négatifs · 00/12</small>
+    </div>
+  </div>
+
+  <!-- En-tête fixe -->
+  <header class="hud-top">
+    <a class="brand" href="#top">Ilan Varo</a>
+    <div class="frame" id="frame">FR 00 / 12</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#series">Série</a>
+      <a href="#index">Index</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Bas d'écran fixe : réglages du tirage en cours et bande de film -->
+  <div class="hud-bottom" aria-hidden="true">
+    <div class="exif" id="exif"><b>Moyen format 6×7</b><br>Argentique · scans 16 bits</div>
+    <div class="strip" id="strip"></div>
+  </div>
+
+  <main id="top">
+    <!-- Accueil : l'anneau de tirages tourne derrière le nom -->
+    <section class="hero" aria-label="Accueil">
+      <h1 class="hero-name">
+        <span class="ln"><span>Ilan</span></span>
+        <span class="ln"><span>Varo</span></span>
+      </h1>
+      <div class="hero-meta wrap">
+        <span>Photographe · paysage &amp; architecture</span>
+        <span>Défiler ↓</span>
+        <span>Marseille · commandes 2027</span>
+      </div>
+    </section>
+
+    <!-- Série : section haute, dont le défilement fait avancer la caméra dans le couloir -->
+    <section class="series" id="series" aria-label="Série Lumière lente">
+      <div class="series-pin">
+        <div class="plate" id="plate">
+          <div class="num" id="p-num">01</div>
+          <h2 id="p-title">Horizon blanc</h2>
+          <div class="where" id="p-where">Salins-de-Giraud · 2025</div>
+          <div class="tag" id="p-tag">Série Sel</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planche-contact : les tirages se rangent en grille au centre de l'écran -->
+    <section class="index" id="index" aria-label="Index">
+      <div class="index-pin wrap">
+        <div class="index-head">
+          <h2 class="h-sec">Planche<br>contact</h2>
+          <p class="lede">Douze tirages, quatre séries. Survolez pour révéler la couleur, cliquez pour ouvrir le tirage.</p>
+        </div>
+        <div class="caption" id="caption">—</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <div class="contact-grid wrap">
+        <div>
+          <div class="eyebrow">Commandes · éditions · expositions</div>
+          <div class="mail" id="mail">studio@ilanvaro.fr</div>
+          <button class="copy" id="copy" type="button">Copier l'adresse</button>
+        </div>
+        <div class="about">
+          <p>Je photographie la lumière quand elle ralentit : l'heure bleue sur le sel, le béton à midi, la brume qui efface les reliefs.</p>
+          <p>Je travaille en moyen format argentique, puis je scanne et tire chaque image moi-même, en séries courtes.</p>
+          <dl>
+            <dt>Studio</dt><dd>Marseille, 7e</dd>
+            <dt>Formats</dt><dd>6×7, 4×5, numérique 45 Mpx</dd>
+            <dt>Tirages</dt><dd>Jet d'encre pigmentaire, papier baryté</dd>
+            <dt>Délai</dt><dd>Réponse sous 48 h</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <span>© 2026 Ilan Varo</span>
+      <span>Images générées en temps réel · WebGL</span>
+    </footer>
+  </main>
+
+  <!-- Visionneuse : affiche un tirage en grand avec sa fiche technique -->
+  <div class="lb" id="lb" hidden>
+    <div class="lb-bg" id="lb-bg"></div>
+    <img class="lb-img" id="lb-img" alt="">
+    <div class="lb-info" id="lb-info">
+      <div class="eyebrow" id="lb-k">Tirage 01 / 12</div>
+      <h3 id="lb-title">Titre</h3>
+      <table><tbody id="lb-table"></tbody></table>
+      <div class="lb-nav">
+        <button type="button" id="lb-prev">← Précédent</button>
+        <button type="button" id="lb-next">Suivant →</button>
+      </div>
+    </div>
+    <button class="lb-close" id="lb-close" type="button">Fermer ✕</button>
+  </div>
+
+  <!-- Curseur personnalisé (souris uniquement) -->
+  <div class="cur" id="cur" aria-hidden="true"></div>
+  <div class="ring" id="ring" aria-hidden="true"><em id="ring-t">Voir</em></div>
+</body>
+</html>
